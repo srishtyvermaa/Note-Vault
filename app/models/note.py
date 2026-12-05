@@ -32,5 +32,9 @@ class Note(Base):
         secondary=note_tags, back_populates="notes"
     )
 
+    deleted_at: Mapped[datetime | None] = mapped_column(
+        nullable=True,
+        index=True    )
+
     def __repr__(self) -> str:
         return f"<Note id={self.id} title={self.title!r}>"
