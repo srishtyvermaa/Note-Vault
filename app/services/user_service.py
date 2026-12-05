@@ -21,7 +21,7 @@ def register(db: Session, payload: UserCreate) ->User:
     user = User(
         email=payload.email.lower(),
         name=payload.name,
-        hash_password=hash_password(payload.password)
+        hashed_password=hash_password(payload.password)
     )
  
     db.add(user)
